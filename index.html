@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -97,12 +96,15 @@ h1{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;margin:5p
 .hero-date{margin-top:17px;font-size:12px;color:#876d61}
 .hero-decoration{position:absolute;right:10%;font-size:82px;opacity:.7;z-index:1}
 .stats{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-bottom:22px;
 }
 .stat-card{
   padding:19px;border:1px solid var(--line);border-radius:18px;
-  background:var(--surface);box-shadow:var(--shadow);
+  background:var(--surface);box-shadow:var(--shadow);text-align:left;color:var(--text);font:inherit;min-width:0;
 }
+.stat-card-action{cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.stat-card-action:hover{transform:translateY(-2px);border-color:#e7c7b8;box-shadow:0 12px 30px rgba(104,66,52,.1)}
+.stat-card-action:focus-visible{outline:3px solid rgba(220,160,140,.3);outline-offset:2px}
 .stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}
 .stat-icon{width:35px;height:35px;border-radius:12px;display:grid;place-items:center}
 .stat-icon i{width:17px;height:17px}
@@ -305,6 +307,9 @@ textarea{resize:vertical;min-height:75px}
 .overview-stock-table tfoot td{font-weight:700;background:#fff8f2;border-top:1px solid var(--line);border-bottom:0}
 .overview-stock-table .category-name{font-weight:600;color:var(--text)}
 .overview-stock-table .unit-name{color:var(--muted);text-transform:lowercase}
+.overview-stock-table tbody tr[data-stock-group]{cursor:pointer;transition:background .16s}
+.overview-stock-table tbody tr[data-stock-group]:hover{background:#fff4ed}
+.overview-stock-table tbody tr[data-stock-group]:focus-visible{outline:2px solid #dfb5a5;outline-offset:-2px}
 .overview-condition-panel{margin-top:18px}
 .overview-condition-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .overview-condition-card{width:100%;border:1px solid var(--line);border-radius:13px;background:#fffaf6;padding:13px 14px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--text);transition:background .18s,border-color .18s,transform .18s}
@@ -325,6 +330,9 @@ textarea{resize:vertical;min-height:75px}
 .overview-condition-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffaf6}
 .overview-condition-item-info{min-width:0;flex:1}
 .overview-condition-item-name{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.overview-condition-item-name-button{display:inline;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.overview-condition-item-name-button:hover{color:#a97965;text-decoration:underline;text-underline-offset:3px}
+.overview-condition-item-name-button:focus-visible{outline:2px solid #dfb5a5;outline-offset:3px;border-radius:3px}
 .overview-condition-item-meta{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
 .overview-condition-item-stock{font-size:11px;font-weight:700;text-align:right;white-space:nowrap}
 .overview-condition-item-stock small{display:block;font-size:9px;color:var(--muted);font-weight:500;margin-top:3px}
@@ -333,8 +341,11 @@ textarea{resize:vertical;min-height:75px}
 @media(max-width:720px){.overview-condition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-condition-modal{padding:17px}}
 @media(max-width:390px){.overview-condition-grid{grid-template-columns:1fr}}
 
+@media(max-width:1200px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 @media(max-width:1000px){
-  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .layout{padding:22px 3%}
 }
 @media(max-width:720px){
@@ -367,6 +378,447 @@ textarea{resize:vertical;min-height:75px}
   .stat-number{font-size:21px}
   .hero-decoration{display:none}
 }
+
+
+/* =====================================================
+   MASTER BARANG — CARD LAYOUT
+   Hanya mengubah presentasi halaman Master Barang.
+   Data, ID, event, dan fungsi JavaScript tetap digunakan.
+   ===================================================== */
+#page-master .page-head{margin-bottom:22px;align-items:center}
+#page-master .page-head .subtitle{max-width:520px;line-height:1.6}
+#page-master .page-head>.btn{box-shadow:0 7px 18px rgba(91,65,53,.12)}
+#page-master>.panel{
+  padding:22px;
+  border:1px solid #f0e3dc;
+  border-radius:22px;
+  background:linear-gradient(145deg,#fffdfb 0%,#fffaf6 100%);
+  box-shadow:0 12px 32px rgba(104,66,52,.055);
+}
+#page-master .toolbar{
+  display:grid;
+  grid-template-columns:minmax(220px,1fr) minmax(150px,190px) minmax(150px,190px);
+  gap:10px;
+  margin-bottom:19px;
+  padding:10px;
+  border:1px solid #f3e8e1;
+  border-radius:16px;
+  background:#fff9f5;
+}
+#page-master .search{min-width:0}
+#page-master .search input,
+#page-master .toolbar select{
+  height:43px;
+  border:1px solid #efe2da;
+  border-radius:12px;
+  background:#fff;
+  color:#51413b;
+  font-size:12px;
+}
+#page-master .search input{padding-left:39px}
+#page-master .search i{top:14px;color:#b29486}
+#page-master .toolbar select{width:100%;min-width:0;padding:0 34px 0 12px}
+#page-master .search input:focus,
+#page-master .toolbar select:focus{border-color:#e5b9aa;box-shadow:0 0 0 3px rgba(229,185,170,.16)}
+
+/* Tabel tetap dipakai sebagai wadah agar ID dan event lama tidak berubah. */
+#page-master .table-wrap{overflow:visible;padding:0}
+#page-master .table-wrap>table{
+  display:block;
+  width:100%;
+  min-width:0;
+  border-collapse:separate;
+  border-spacing:0;
+  white-space:normal;
+}
+#page-master .table-wrap>table thead{display:none}
+#page-master #masterBody{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));
+  gap:17px;
+  width:100%;
+}
+#page-master #masterBody>tr.master-data-row{
+  display:block;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:1px solid #f0e5df;
+  border-radius:21px;
+  overflow:hidden;
+  background:#fff;
+  box-shadow:0 5px 17px rgba(104,66,52,.055);
+  cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+#page-master #masterBody>tr.master-data-row:hover{
+  background:#fff;
+  border-color:#e9d5ca;
+  transform:translateY(-3px);
+  box-shadow:0 12px 26px rgba(104,66,52,.11);
+}
+#page-master #masterBody>tr.master-data-row>td{
+  display:block;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  white-space:normal;
+}
+#page-master #masterBody>tr.master-data-row>td:first-child,
+#page-master #masterBody>tr.master-data-row>td:last-child{
+  border:0;
+  border-radius:0;
+}
+#page-master .master-card-media{
+  position:relative;
+  width:100%;
+  aspect-ratio:1.18/1;
+  overflow:hidden;
+  background:linear-gradient(145deg,#f7eee9,#f2e8e4);
+}
+#page-master .master-card-media>.product-photo-wrap,
+#page-master .master-card-media>.product-placeholder{
+  display:flex;
+  width:100%;
+  height:100%;
+  min-height:0;
+  align-items:center;
+  justify-content:center;
+  border-radius:0;
+  background:linear-gradient(145deg,#f7eee9,#f2e8e4);
+}
+#page-master .master-card-media .product-img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:0;
+  cursor:zoom-in;
+}
+#page-master .master-card-media .product-placeholder{
+  color:#bd9280;
+}
+#page-master .master-card-media .product-placeholder i{width:42px;height:42px}
+#page-master .master-card-media .photo-drive-link{
+  right:11px;
+  bottom:11px;
+  width:28px;
+  height:28px;
+  border:1px solid rgba(255,255,255,.9);
+  background:rgba(255,253,251,.94);
+  color:#856e63;
+}
+#page-master .master-card-media .photo-drive-link svg{width:13px!important;height:13px!important}
+#page-master .master-condition-status{
+  position:absolute;
+  top:13px;
+  right:13px;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  max-width:calc(100% - 26px);
+  padding:8px 12px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;
+  box-shadow:0 3px 12px rgba(55,42,35,.08);
+  font-size:11px;
+  font-weight:700;
+  line-height:1.2;
+  backdrop-filter:blur(8px);
+}
+#page-master .master-condition-status i{width:15px;height:15px;flex:0 0 auto}
+#page-master .master-card-content{padding:16px 17px 14px}
+#page-master .master-card-title{
+  margin:0;
+  color:#443630;
+  font-size:17px;
+  line-height:1.35;
+  font-weight:700;
+  letter-spacing:-.35px;
+  overflow-wrap:anywhere;
+}
+#page-master .master-card-meta{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-top:5px;
+  color:#89776f;
+  font-size:11px;
+}
+#page-master .master-card-meta .master-card-id{font-weight:700;color:#78645b}
+#page-master .master-card-meta .master-meta-dot{color:#c5b2a8}
+#page-master .master-card-meta .master-card-category{font-weight:500}
+#page-master .master-card-minimum{
+  margin-top:8px;
+  color:#a18c82;
+  font-size:10px;
+}
+#page-master .master-card-minimum.low{color:#b66f6b;font-weight:700}
+#page-master .master-card-divider{
+  height:1px;
+  margin:14px 0 13px;
+  background:#f1e8e2;
+}
+#page-master .master-card-stocks{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+}
+#page-master .master-stock-location{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+  padding:2px 10px 2px 0;
+}
+#page-master .master-stock-location+.master-stock-location{
+  padding:2px 0 2px 12px;
+  border-left:1px solid #eaded7;
+}
+#page-master .master-stock-icon{
+  display:grid;
+  place-items:center;
+  width:39px;
+  height:39px;
+  flex:0 0 39px;
+  border-radius:50%;
+  background:#f8eee8;
+  color:#a47e6c;
+}
+#page-master .master-stock-icon i{width:19px;height:19px}
+#page-master .master-stock-copy{min-width:0}
+#page-master .master-stock-label{
+  display:block;
+  color:#9b8980;
+  font-size:11px;
+  line-height:1.25;
+}
+#page-master .master-stock-value{
+  display:block;
+  margin-top:2px;
+  color:#493a34;
+  font-size:17px;
+  font-weight:700;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#page-master .master-stock-value small{
+  font-size:10px;
+  font-weight:500;
+  color:#9b8980;
+}
+#page-master .master-card-footer{
+  display:flex;
+  justify-content:flex-end;
+  gap:9px;
+  margin-top:10px;
+}
+#page-master .master-card-action{
+  display:grid;
+  place-items:center;
+  width:39px;
+  height:39px;
+  border:0;
+  border-radius:50%;
+  background:#f8eee8;
+  color:#876b5d;
+  transition:transform .18s ease,background .18s ease;
+}
+#page-master .master-card-action:hover{transform:translateY(-2px);background:#f2dfd5}
+#page-master .master-card-action.delete{background:#fae9e6;color:#ad6c68}
+#page-master .master-card-action.delete:hover{background:#f5d9d5}
+#page-master .master-card-action i{width:18px;height:18px}
+#page-master #masterBody>tr:not(.master-data-row){
+  display:block;
+  grid-column:1/-1;
+  width:100%;
+}
+#page-master #masterBody>tr:not(.master-data-row) td{
+  display:block;
+  padding:25px 15px;
+  border:0;
+}
+#page-master .pagination{
+  gap:10px;
+  margin-top:17px;
+  padding:14px 3px 0;
+  border-top:1px solid #f3e9e3;
+  font-size:10px;
+}
+#page-master .pagination span:first-child{font-weight:700;color:#766158}
+#page-master .pagination span:last-child{color:#b09d93}
+
+@media(max-width:900px){
+  #page-master .toolbar{grid-template-columns:minmax(180px,1fr) minmax(135px,170px) minmax(135px,170px)}
+  #page-master>.panel{padding:17px}
+  #page-master #masterBody{grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:13px}
+}
+@media(max-width:720px){
+  #page-master .page-head{gap:13px}
+  #page-master .page-head>.btn{width:100%}
+  #page-master>.panel{padding:13px;border-radius:18px}
+  #page-master .toolbar{grid-template-columns:1fr 1fr;gap:8px;padding:9px;margin-bottom:13px}
+  #page-master .search{grid-column:1/-1}
+  #page-master #masterBody{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  #page-master .master-card-media{aspect-ratio:1/1}
+  #page-master .master-card-content{padding:12px 11px 11px}
+  #page-master .master-card-title{font-size:14px}
+  #page-master .master-card-meta{font-size:10px;gap:5px}
+  #page-master .master-condition-status{top:8px;right:8px;padding:6px 9px;font-size:9px;gap:5px}
+  #page-master .master-condition-status i{width:12px;height:12px}
+  #page-master .master-stock-location{gap:6px;padding-right:6px}
+  #page-master .master-stock-location+.master-stock-location{padding-left:7px}
+  #page-master .master-stock-icon{width:29px;height:29px;flex-basis:29px}
+  #page-master .master-stock-icon i{width:15px;height:15px}
+  #page-master .master-stock-label{font-size:9px}
+  #page-master .master-stock-value{font-size:14px}
+  #page-master .master-stock-value small{font-size:9px}
+  #page-master .master-card-footer{gap:6px;margin-top:10px}
+  #page-master .master-card-action{width:32px;height:32px}
+  #page-master .master-card-action i{width:15px;height:15px}
+  #page-master .pagination{flex-wrap:wrap}
+}
+@media(max-width:420px){
+  #page-master .toolbar{grid-template-columns:1fr}
+  #page-master .search{grid-column:auto}
+  #page-master #masterBody{grid-template-columns:1fr}
+  #page-master .master-card-media{aspect-ratio:1.2/1}
+  #page-master .master-card-content{padding:14px}
+  #page-master .master-card-title{font-size:16px}
+}
+
+
+/* =====================================================
+   PENYEMPURNAAN TAMPILAN
+   ===================================================== */
+
+/* Ikon pencarian tetap berada di dalam bidang input setelah Lucide dirender. */
+.search{position:relative;min-width:0}
+.search > i,
+.search > svg{
+  position:absolute!important;
+  left:13px!important;
+  top:50%!important;
+  transform:translateY(-50%);
+  width:17px!important;
+  height:17px!important;
+  margin:0!important;
+  z-index:2;
+  pointer-events:none;
+  color:#a8958b;
+}
+.search input{padding-left:40px!important}
+
+/* Kondisi kecil, horizontal, dan tetap di pojok kanan atas foto. */
+#page-master .master-condition-status{
+  position:absolute;
+  top:9px;
+  right:9px;
+  left:auto;
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:4px;
+  max-width:calc(100% - 18px);
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  scrollbar-width:none;
+}
+#page-master .master-condition-status::-webkit-scrollbar{display:none}
+#page-master .master-condition-status .condition-chip{
+  flex:0 0 auto;
+  padding:4px 7px;
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:999px;
+  box-shadow:0 2px 7px rgba(45,35,30,.12);
+  font-size:9px;
+  line-height:1.15;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+/* Area keterangan selalu ada, tetapi teks kosong jika kolom Master kosong. */
+#page-master .master-card-note{margin-top:12px;min-height:31px}
+#page-master .master-card-note-divider{height:1px;background:#f1e8e2;margin-bottom:9px}
+#page-master .master-card-note-label{
+  color:#a18e84;font-size:9px;letter-spacing:.55px;
+  text-transform:uppercase;font-weight:700;margin-bottom:3px
+}
+#page-master .master-card-note-text{
+  min-height:12px;color:#77665e;font-size:10px;line-height:1.5;
+  white-space:pre-wrap;overflow-wrap:anywhere
+}
+
+/* Input beberapa barang dalam satu transaksi. */
+.transaction-items-head{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;margin-bottom:9px
+}
+.transaction-items-head label{font-size:11px;color:#88766d;font-weight:600}
+.transaction-items-head span{font-size:10px;color:var(--muted);text-align:right}
+.transaction-items{display:flex;flex-direction:column;gap:9px;margin-bottom:10px}
+.transaction-item-row{
+  border:1px solid var(--line);border-radius:13px;padding:11px;
+  background:#fffaf6
+}
+.transaction-item-top{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:9px
+}
+.transaction-item-number{font-size:11px;font-weight:700;color:#826c61}
+.transaction-remove-item{
+  width:25px;height:25px;border:0;border-radius:50%;
+  display:grid;place-items:center;background:#f7e8e4;color:#a66d68
+}
+.transaction-remove-item svg{width:13px;height:13px}
+.transaction-item-fields{
+  display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:end
+}
+.transaction-item-fields .field{min-width:0}
+.transaction-item-fields label{font-size:10px}
+.transaction-item-fields input{min-width:0}
+#addTransactionItem{margin-top:1px}
+
+/* Aktivitas terbaru menjadi tautan ke riwayat. */
+.recent-activity-panel{cursor:pointer;transition:border-color .18s,transform .18s}
+.recent-activity-panel:hover{border-color:#e7c7b8;transform:translateY(-1px)}
+.recent-activity-panel:focus-visible{outline:3px solid rgba(220,160,140,.3);outline-offset:3px}
+
+/* Riwayat lebih ringan dan rapat. */
+#page-riwayat>.panel{padding:17px 19px;border-radius:18px;box-shadow:0 5px 18px rgba(104,66,52,.035)}
+#page-riwayat .toolbar{padding:9px;margin-bottom:12px;gap:8px}
+#page-riwayat .search input,
+#page-riwayat .toolbar select{height:40px;font-size:11px;border-radius:10px}
+#page-riwayat th{padding:10px 11px;font-size:9px;letter-spacing:.65px}
+#page-riwayat td{padding:10px 11px;font-size:11px;border-bottom-color:#f5eee9}
+#page-riwayat tbody tr:hover{background:#fffaf7}
+#page-riwayat .badge{padding:4px 8px;font-size:9px}
+#page-riwayat .history-detail{font-size:10px;line-height:1.5;max-width:280px}
+#page-riwayat .pagination{padding-top:11px}
+@media(max-width:720px){
+  .transaction-item-fields{grid-template-columns:minmax(0,1fr) 105px;gap:8px}
+  #page-master .master-condition-status{top:7px;right:7px;max-width:calc(100% - 14px);gap:3px}
+  #page-master .master-condition-status .condition-chip{padding:3px 6px;font-size:8px}
+  #page-master .master-card-note{margin-top:10px}
+  #page-riwayat>.panel{padding:12px}
+  #page-riwayat .toolbar{display:grid;grid-template-columns:1fr 1fr}
+  #page-riwayat .toolbar .search{grid-column:1/-1}
+}
+@media(max-width:390px){
+  .transaction-item-fields{grid-template-columns:1fr}
+  .transaction-item-quantity{max-width:145px}
+}
+
 </style>
 </head>
 
@@ -436,6 +888,11 @@ textarea{resize:vertical;min-height:75px}
           <div class="stat-number" id="statAttention">—</div>
           <div class="stat-note">Barang dengan kondisi rusak</div>
         </div>
+        <button type="button" class="stat-card stat-card-action" id="lowStockCard" title="Lihat barang yang mencapai minimum stok">
+          <div class="stat-top"><span>Stok Menipis</span><span class="stat-icon bg-peach"><i data-lucide="package-search"></i></span></div>
+          <div class="stat-number" id="statLowStock">—</div>
+          <div class="stat-note">Barang mencapai minimum stok</div>
+        </button>
       </div>
 
       <div class="grid-two">
@@ -463,7 +920,7 @@ textarea{resize:vertical;min-height:75px}
             </table>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel recent-activity-panel" id="recentActivityPanel" role="link" tabindex="0" title="Buka riwayat transaksi">
           <div class="panel-head"><div><h3>Aktivitas Terbaru</h3><div class="panel-sub">Transaksi terakhir yang tercatat</div></div></div>
           <div class="activity-list" id="recentActivity"><div class="empty">Belum ada aktivitas transaksi.</div></div>
         </div>
@@ -609,6 +1066,11 @@ textarea{resize:vertical;min-height:75px}
         <div class="field"><label>Link Foto Google Drive</label><input id="mFoto" placeholder="https://drive.google.com/..."></div>
         <div class="field"><label>Saldo Awal KK</label><input id="mSaldoKK" type="number" min="0" value="0"></div>
         <div class="field"><label>Saldo Awal MBS</label><input id="mSaldoMBS" type="number" min="0" value="0"></div>
+        <div class="field full">
+          <label>Minimum Stok <span style="font-weight:400;color:var(--muted)">(Opsional)</span></label>
+          <input id="mMinimumStok" type="number" min="1" step="1" placeholder="Kosongkan jika tidak memiliki batas minimum">
+          <small class="panel-sub">Dipantau dari total stok KK + MBS. Peringatan muncul saat stok mencapai atau di bawah angka ini.</small>
+        </div>
         <div class="field full"><label>Keterangan</label><textarea id="mKeterangan" placeholder="Keterangan tambahan..."></textarea></div>
       </div>
       <div class="modal-foot"><button type="button" class="btn btn-soft" onclick="closeModal('masterModal')">Batal</button><button class="btn" type="submit" id="masterSubmit">Simpan Barang</button></div>
@@ -623,21 +1085,18 @@ textarea{resize:vertical;min-height:75px}
     <form id="transactionForm">
       <input type="hidden" id="transactionType">
       <input type="hidden" id="transactionRow">
+      <datalist id="daftarBarang"></datalist>
       <div class="form-grid">
         <div class="field"><label>Tanggal *</label><input id="tTanggal" type="date" required></div>
         <div class="field"><label>Lokasi *</label><select id="tLokasi" required><option value="KK">KK</option><option value="MBS">MBS</option></select></div>
         <div class="field full">
-          <label>Nama Barang *</label>
-          <input id="tBarang" type="text" list="daftarBarang" placeholder="Ketik nama barang untuk mencari..." autocomplete="off" required>
-          <datalist id="daftarBarang"></datalist>
-          <small style="color:#93827c;font-size:11px;">
-            Ketik nama atau beberapa huruf awal barang, lalu pilih rekomendasi.
-          </small>
+          <div class="transaction-items-head"><label>Daftar Barang *</label><span id="transactionItemHint">Jumlah setiap barang diisi terpisah</span></div>
+          <div id="transactionItems" class="transaction-items"></div>
+          <button type="button" class="btn btn-soft btn-small" id="addTransactionItem" onclick="addTransactionItemRow()"><i data-lucide="plus"></i>Tambah Barang</button>
         </div>
-        <div class="field"><label id="quantityLabel">Jumlah *</label><input id="tJumlah" type="number" min="1" step="1" required></div>
         <div class="field full"><label>Keterangan</label><textarea id="tKeterangan" placeholder="Keterangan transaksi..."></textarea></div>
       </div>
-      <div class="modal-foot"><button type="button" class="btn btn-soft" onclick="closeModal('transactionModal')">Batal</button><button class="btn" type="submit" id="transactionSubmit">Simpan Transaksi</button></div>
+      <div class="modal-foot"><button type="button" class="btn btn-soft" onclick="closeModal('transactionModal')">Batal</button><button class="btn" type="submit" id="transactionSubmit">Simpan Semua</button></div>
     </form>
   </div>
 </div>
@@ -649,6 +1108,24 @@ textarea{resize:vertical;min-height:75px}
     <div id="masterDetailContent"></div>
     <div class="modal-foot"><button type="button" class="btn btn-soft" onclick="closeModal('masterDetailModal')">Tutup</button></div>
   </div>
+</div>
+
+<!-- POPUP DAFTAR STOK MENIPIS -->
+<div class="overview-condition-backdrop" id="overviewLowStockModal" onclick="if(event.target===this)closeOverviewLowStockModal()">
+  <section class="overview-condition-modal" role="dialog" aria-modal="true" aria-labelledby="overviewLowStockTitle">
+    <div class="overview-condition-modal-head">
+      <div>
+        <h2 id="overviewLowStockTitle">Stok Menipis</h2>
+        <p>Barang yang total stoknya mencapai atau di bawah minimum stok.</p>
+      </div>
+      <button type="button" class="close" onclick="closeOverviewLowStockModal()" aria-label="Tutup"><i data-lucide="x"></i></button>
+    </div>
+    <div class="overview-condition-list" id="overviewLowStockList"></div>
+    <div class="overview-condition-modal-foot">
+      <span id="overviewLowStockCount"></span>
+      <button type="button" class="btn btn-soft" onclick="closeOverviewLowStockModal()">Tutup</button>
+    </div>
+  </section>
 </div>
 
 <!-- LIGHTBOX FOTO BARANG -->
@@ -671,6 +1148,24 @@ textarea{resize:vertical;min-height:75px}
     <div class="overview-condition-modal-foot">
       <span id="overviewConditionCount"></span>
       <button type="button" class="btn btn-soft" onclick="closeOverviewConditionModal()">Tutup</button>
+    </div>
+  </section>
+</div>
+
+<!-- POPUP DAFTAR BARANG DARI REKAP STOK -->
+<div class="overview-condition-backdrop" id="overviewStockGroupModal" onclick="if(event.target===this)closeOverviewStockGroupModal()">
+  <section class="overview-condition-modal" role="dialog" aria-modal="true" aria-labelledby="overviewStockGroupTitle">
+    <div class="overview-condition-modal-head">
+      <div>
+        <h2 id="overviewStockGroupTitle">Daftar Barang</h2>
+        <p id="overviewStockGroupSubtitle">Barang berdasarkan kategori dan satuan</p>
+      </div>
+      <button type="button" class="close" onclick="closeOverviewStockGroupModal()" aria-label="Tutup"><i data-lucide="x"></i></button>
+    </div>
+    <div class="overview-condition-list" id="overviewStockGroupList"></div>
+    <div class="overview-condition-modal-foot">
+      <span id="overviewStockGroupCount"></span>
+      <button type="button" class="btn btn-soft" onclick="closeOverviewStockGroupModal()">Tutup</button>
     </div>
   </section>
 </div>
@@ -749,6 +1244,22 @@ function masterRows() {
   return db.master.slice(1).map((r,i) => ({r, row:i+2})).filter(x => x.r && x.r[1]);
 }
 
+function minimumStockValue(row) {
+  const raw = row ? row[12] : "";
+  if (raw === "" || raw === null || raw === undefined) return null;
+  const value = Number(raw);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+function isLowStock(row) {
+  const minimum = minimumStockValue(row);
+  return minimum !== null && number(row[2]) + number(row[3]) <= minimum;
+}
+
+function lowStockItems() {
+  return masterRows().filter(({r}) => isLowStock(r));
+}
+
 function transactionRows(type) {
   const data = type === "masuk" ? db.masuk : db.keluar;
   return data.slice(1).map((r,i) => ({r, row:i+2, type})).filter(x => x.r && x.r[1]);
@@ -760,6 +1271,43 @@ function transactionRows(type) {
    ===================================================== */
 
 const MASTER_HISTORY_KEY = "inventory_master_edit_history_v1";
+const MASTER_CREATION_HISTORY_KEY = "inventory_master_creation_history_v1";
+
+// Mengambil riwayat penambahan barang baru dari browser.
+function getMasterCreationHistory() {
+  try {
+    const data = localStorage.getItem(MASTER_CREATION_HISTORY_KEY);
+    const parsed = data ? JSON.parse(data) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.error("Gagal membaca riwayat barang baru:", error);
+    return [];
+  }
+}
+
+// Mencatat barang baru beserta total stok awal KK + MBS.
+function recordNewMasterItem(item) {
+  const timestamp = Date.now();
+  const history = getMasterCreationHistory();
+
+  history.unshift({
+    id: "new-item-" + timestamp + "-" + Math.random().toString(36).slice(2, 9),
+    timestamp,
+    date: new Date(timestamp).toISOString(),
+    itemName: String(item.nama || "Barang baru").trim(),
+    initialQty: Math.max(0, Number(item.saldoAwalKK) || 0) +
+      Math.max(0, Number(item.saldoAwalMBS) || 0)
+  });
+
+  try {
+    localStorage.setItem(MASTER_CREATION_HISTORY_KEY, JSON.stringify(history.slice(0, 500)));
+    return true;
+  } catch (error) {
+    console.error("Gagal menyimpan riwayat barang baru:", error);
+    notify("Barang tersimpan, tetapi catatan aktivitas barang baru tidak dapat disimpan di browser.");
+    return false;
+  }
+}
 
 // Mengambil riwayat edit dari localStorage.
 function getMasterEditHistory() {
@@ -1038,21 +1586,36 @@ document.querySelectorAll(".nav-btn[data-page]").forEach(btn => {
   btn.addEventListener("click", () => showPage(btn.dataset.page));
 });
 
+const recentActivityPanel = $("recentActivityPanel");
+if (recentActivityPanel) {
+  recentActivityPanel.addEventListener("click", () => showPage("riwayat"));
+  recentActivityPanel.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      showPage("riwayat");
+    }
+  });
+}
+
 $("refreshBtn").addEventListener("click", () => loadData(true));
 
 /* =====================================================
    RENDER DASHBOARD
    ===================================================== */
+let overviewGroupedRows = [];
+
 function renderOverview() {
   const items = masterRows();
   const totalKK = items.reduce((sum,x) => sum + number(x.r[2]),0);
   const totalMBS = items.reduce((sum,x) => sum + number(x.r[3]),0);
   const attention = items.filter(x => conditionValues(x.r[5]).some(c => c.toLowerCase().includes("rusak"))).length;
+  const lowStockCount = items.filter(({r}) => isLowStock(r)).length;
 
   $("statItems").textContent = fmt(items.length);
   $("statKK").textContent = fmt(totalKK);
   $("statMBS").textContent = fmt(totalMBS);
   $("statAttention").textContent = fmt(attention);
+  $("statLowStock").textContent = fmt(lowStockCount);
 
   // Rekap stok dikelompokkan berdasarkan kombinasi kategori + satuan.
   // Satuan berbeda tidak digabung agar angka tidak tercampur.
@@ -1072,10 +1635,11 @@ function renderOverview() {
   const groupedRows = [...grouped.values()].sort((a,b) =>
     a.category.localeCompare(b.category, "id") || a.unit.localeCompare(b.unit, "id")
   );
+  overviewGroupedRows = groupedRows;
   const categoryBody = $("overviewCategoryBody");
 
-  categoryBody.innerHTML = groupedRows.length ? groupedRows.map(item => `
-    <tr>
+  categoryBody.innerHTML = groupedRows.length ? groupedRows.map((item,index) => `
+    <tr data-stock-group="${index}" tabindex="0" role="button" title="Klik untuk melihat daftar barang">
       <td class="category-name">${escapeHTML(item.category)}</td>
       <td class="unit-name">${escapeHTML(item.unit)}</td>
       <td class="number-cell">${fmt(item.kk)}</td>
@@ -1113,24 +1677,161 @@ function renderOverview() {
     `;
   }).join("");
 
-  const activities = [
-    ...transactionRows("masuk"),
-    ...transactionRows("keluar")
-  ].sort((a,b) => new Date(b.r[0]) - new Date(a.r[0])).slice(0,5);
+  // Gunakan nama terkini dari Master Barang jika transaksi sudah terdaftar di Master.
+  // Jika belum ada pasangan di Master, tetap tampilkan nama dari data transaksi.
+  const masterNameByKey = new Map(items.map(({r}) => [
+    String(r[1] || "").trim().toLowerCase(),
+    String(r[1] || "").trim()
+  ]));
 
-  $("recentActivity").innerHTML = activities.length ? activities.map(x => `
-    <div class="activity">
-      <div class="activity-icon"><i data-lucide="${x.type === "masuk" ? "package-plus" : "package-minus"}"></i></div>
-      <div class="activity-info">
-        <strong>${escapeHTML(x.r[1])}</strong>
-        <span>${x.type === "masuk" ? "Stok masuk" : "Stok keluar"} · ${dateDisplay(x.r[0])}</span>
+  const activities = [
+    ...transactionRows("masuk").map(x => ({
+      kind: "transaction",
+      type: "masuk",
+      name: String(x.r[1] || "").trim(),
+      date: x.r[0],
+      timestamp: new Date(x.r[0]).getTime() || 0,
+      quantity: number(x.r[3])
+    })),
+    ...transactionRows("keluar").map(x => ({
+      kind: "transaction",
+      type: "keluar",
+      name: String(x.r[1] || "").trim(),
+      date: x.r[0],
+      timestamp: new Date(x.r[0]).getTime() || 0,
+      quantity: number(x.r[3])
+    })),
+    ...getMasterCreationHistory().map(item => ({
+      kind: "new-master",
+      type: "baru",
+      name: String(item.itemName || "").trim(),
+      date: item.date || new Date(Number(item.timestamp) || 0).toISOString(),
+      timestamp: Number(item.timestamp) || new Date(item.date).getTime() || 0,
+      quantity: Number(item.initialQty) || 0
+    }))
+  ].sort((a,b) => b.timestamp - a.timestamp).slice(0,5);
+
+  $("recentActivity").innerHTML = activities.length ? activities.map(item => {
+    const displayName = item.kind === "transaction"
+      ? (masterNameByKey.get(item.name.toLowerCase()) || item.name)
+      : item.name;
+
+    const isOutgoing = item.type === "keluar";
+    const activityLabel = item.type === "baru"
+      ? "Barang baru"
+      : (isOutgoing ? "Stok keluar" : "Stok masuk");
+    const icon = isOutgoing ? "package-minus" : "package-plus";
+
+    return `
+      <div class="activity">
+        <div class="activity-icon"><i data-lucide="${icon}"></i></div>
+        <div class="activity-info">
+          <strong>${escapeHTML(displayName || "Tanpa Nama")}</strong>
+          <span>${activityLabel} · ${dateDisplay(item.date)}</span>
+        </div>
+        <strong>${isOutgoing ? "-" : "+"}${fmt(item.quantity)}</strong>
       </div>
-      <strong>${x.type === "masuk" ? "+" : "-"}${fmt(x.r[3])}</strong>
-    </div>
-  `).join("") : `<div class="empty">Belum ada aktivitas transaksi.</div>`;
+    `;
+  }).join("") : `<div class="empty">Belum ada aktivitas transaksi.</div>`;
 
   refreshIcons();
 }
+
+function openOverviewStockGroup(index) {
+  const group = overviewGroupedRows[Number(index)];
+  if (!group) return;
+
+  const matches = masterRows().filter(({r}) =>
+    String(r[6] || "Tanpa Kategori").trim().toLowerCase() === group.category.toLowerCase() &&
+    String(r[4] || "-").trim().toLowerCase() === group.unit.toLowerCase()
+  ).sort((a,b) => String(a.r[1] || "").localeCompare(String(b.r[1] || ""), "id"));
+
+  $("overviewStockGroupTitle").textContent = group.category;
+  $("overviewStockGroupSubtitle").textContent =
+    "Daftar barang dengan kategori " + group.category + " · Satuan " + group.unit;
+  $("overviewStockGroupCount").textContent = matches.length + " jenis barang";
+
+  $("overviewStockGroupList").innerHTML = matches.length ? matches.map(({r,row}) => `
+    <div class="overview-condition-item">
+      <div class="overview-condition-item-info">
+        <button type="button" class="overview-condition-item-name overview-condition-item-name-button"
+          data-master-row="${row}" title="Klik untuk melihat detail barang">
+          ${escapeHTML(r[1] || "Tanpa Nama")}
+        </button>
+        <div class="overview-condition-item-meta">
+          ${escapeHTML(r[6] || "Tanpa kategori")} · ${escapeHTML(r[4] || "-")}<br>
+          Kondisi: ${conditionValues(r[5]).map(condition => escapeHTML(condition.trim().toLowerCase() === "habis" ? "Kosong" : condition)).join(", ") || "-"}
+        </div>
+      </div>
+      <div class="overview-condition-item-stock">
+        KK ${fmt(r[2])} · MBS ${fmt(r[3])}
+        <small>Total ${fmt(number(r[2]) + number(r[3]))} ${escapeHTML(r[4] || "unit")}</small>
+      </div>
+    </div>
+  `).join("") : `<div class="empty">Tidak ada barang pada kelompok ini.</div>`;
+
+  $("overviewStockGroupModal").classList.add("show");
+  refreshIcons();
+}
+
+function closeOverviewStockGroupModal() {
+  $("overviewStockGroupModal").classList.remove("show");
+}
+
+$("overviewCategoryBody").addEventListener("click", event => {
+  const row = event.target.closest("tr[data-stock-group]");
+  if (row) openOverviewStockGroup(row.dataset.stockGroup);
+});
+
+$("overviewCategoryBody").addEventListener("keydown", event => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const row = event.target.closest("tr[data-stock-group]");
+  if (!row) return;
+  event.preventDefault();
+  openOverviewStockGroup(row.dataset.stockGroup);
+});
+
+function openOverviewLowStockModal() {
+  const matches = lowStockItems().sort((a,b) =>
+    String(a.r[1] || "").localeCompare(String(b.r[1] || ""), "id")
+  );
+
+  $("overviewLowStockList").innerHTML = matches.length ? matches.map(({r,row}) => `
+    <div class="overview-condition-item">
+      <div class="overview-condition-item-info">
+        <button type="button" class="overview-condition-item-name overview-condition-item-name-button"
+          data-master-row="${row}" title="Klik untuk melihat detail barang">
+          ${escapeHTML(r[1] || "Tanpa Nama")}
+        </button>
+        <div class="overview-condition-item-meta">
+          Minimum stok: ${fmt(minimumStockValue(r))} ${escapeHTML(r[4] || "unit")}
+        </div>
+      </div>
+      <div class="overview-condition-item-stock">
+        ${fmt(number(r[2]) + number(r[3]))} ${escapeHTML(r[4] || "unit")}
+        <small>KK ${fmt(r[2])} · MBS ${fmt(r[3])}</small>
+      </div>
+    </div>
+  `).join("") : `<div class="empty">Belum ada barang yang mencapai batas minimum stok.</div>`;
+
+  $("overviewLowStockCount").textContent = matches.length + " jenis barang";
+  $("overviewLowStockModal").classList.add("show");
+  refreshIcons();
+}
+
+function closeOverviewLowStockModal() {
+  $("overviewLowStockModal").classList.remove("show");
+}
+
+$("lowStockCard").addEventListener("click", openOverviewLowStockModal);
+
+$("overviewLowStockList").addEventListener("click", event => {
+  const itemButton = event.target.closest("[data-master-row]");
+  if (!itemButton) return;
+  const masterRow = itemButton.dataset.masterRow;
+  closeOverviewLowStockModal();
+  openMasterDetail(masterRow);
+});
 
 function openOverviewCondition(condition) {
   const aliases = {
@@ -1150,10 +1851,13 @@ function openOverviewCondition(condition) {
   $("overviewConditionSubtitle").textContent = "Daftar barang yang memiliki label kondisi " + condition.toLowerCase();
   $("overviewConditionCount").textContent = matches.length + " jenis barang";
 
-  $("overviewConditionList").innerHTML = matches.length ? matches.map(({r}) => `
+  $("overviewConditionList").innerHTML = matches.length ? matches.map(({r,row}) => `
     <div class="overview-condition-item">
       <div class="overview-condition-item-info">
-        <div class="overview-condition-item-name">${escapeHTML(r[1] || "Tanpa Nama")}</div>
+        <button type="button" class="overview-condition-item-name overview-condition-item-name-button"
+          data-master-row="${row}" title="Klik untuk melihat detail barang">
+          ${escapeHTML(r[1] || "Tanpa Nama")}
+        </button>
         <div class="overview-condition-item-meta">
           ${escapeHTML(r[6] || "Tanpa kategori")} · ${escapeHTML(r[4] || "-")}<br>
           Kondisi: ${conditionValues(r[5]).map(condition => escapeHTML(condition.trim().toLowerCase() === "habis" ? "Kosong" : condition)).join(", " ) || "-"}
@@ -1177,6 +1881,26 @@ function closeOverviewConditionModal() {
 $("overviewConditionCards").addEventListener("click", event => {
   const card = event.target.closest("[data-condition]");
   if (card) openOverviewCondition(card.dataset.condition);
+});
+
+// Gunakan modal detail Master Barang yang sama seperti pada tabel Master.
+$("overviewConditionList").addEventListener("click", event => {
+  const itemButton = event.target.closest("[data-master-row]");
+  if (!itemButton) return;
+
+  const masterRow = itemButton.dataset.masterRow;
+  closeOverviewConditionModal();
+  openMasterDetail(masterRow);
+});
+
+// Daftar dari Rekap Stok menggunakan modal detail barang Master yang sama.
+$("overviewStockGroupList").addEventListener("click", event => {
+  const itemButton = event.target.closest("[data-master-row]");
+  if (!itemButton) return;
+
+  const masterRow = itemButton.dataset.masterRow;
+  closeOverviewStockGroupModal();
+  openMasterDetail(masterRow);
 });
 
 
@@ -1381,20 +2105,78 @@ function renderMaster() {
     (!cond || conditionValues(r[5]).includes(cond))
   );
 
-  $("masterBody").innerHTML = rows.length ? rows.map(({r,row}) => `
-    <tr class="master-data-row" data-master-row="${row}" title="Klik untuk melihat detail barang">
-      <td><div class="product-cell">${photoHTML(r[8],r[1])}<div><strong>${escapeHTML(r[1])}</strong><div class="panel-sub">#${escapeHTML(r[0])}</div></div></div></td>
-      <td>${escapeHTML(r[6] || "-")}</td>
-      <td>${conditionBadge(r[5])}</td>
-      <td><strong>${fmt(r[2])}</strong></td>
-      <td><strong>${fmt(r[3])}</strong></td>
-      <td>${escapeHTML(r[4] || "-")}</td>
-      <td><div class="actions">
-        <button class="icon-btn" title="Edit" onclick="editMaster(${row})"><i data-lucide="pencil"></i></button>
-        <button class="icon-btn" title="Hapus" onclick="removeMaster(${row})"><i data-lucide="trash-2"></i></button>
-      </div></td>
+  $("masterBody").innerHTML = rows.length ? rows.map(({r,row}) => {
+    const minimum = minimumStockValue(r);
+    const low = isLowStock(r);
+    const conditions = conditionValues(r[5]);
+    const unit = escapeHTML(r[4] || "pcs");
+    const conditionMarkup = conditions.length
+      ? conditions.map(condition => conditionChip(condition)).join("")
+      : `<span class="condition-chip" style="background:#f1eeeb;color:#83756e">Belum diatur</span>`;
+    const description = String(r[9] || "").trim();
+
+    return `
+      <tr class="master-data-row" data-master-row="${row}" title="Klik untuk melihat detail barang">
+        <td colspan="7">
+          <article class="master-card">
+            <div class="master-card-media">
+              ${photoHTML(r[8],r[1])}
+              <div class="master-condition-status" aria-label="Kondisi barang">
+                ${conditionMarkup}
+              </div>
+            </div>
+            <div class="master-card-content">
+              <h3 class="master-card-title">${escapeHTML(r[1])}</h3>
+              <div class="master-card-meta">
+                <span class="master-card-id">#${escapeHTML(r[0])}</span>
+                <span class="master-meta-dot">·</span>
+                <span class="master-card-category">${escapeHTML(r[6] || "Tanpa kategori")}</span>
+              </div>
+              ${minimum !== null ? `
+                <div class="master-card-minimum ${low ? "low" : ""}">
+                  ${low ? "⚠ " : ""}Minimum stok ${fmt(minimum)} ${unit}${low ? " · Stok menipis" : ""}
+                </div>
+              ` : ""}
+              <div class="master-card-divider"></div>
+              <div class="master-card-stocks">
+                <div class="master-stock-location">
+                  <span class="master-stock-icon"><i data-lucide="warehouse"></i></span>
+                  <span class="master-stock-copy">
+                    <span class="master-stock-label">KK</span>
+                    <strong class="master-stock-value">${fmt(r[2])} <small>${unit}</small></strong>
+                  </span>
+                </div>
+                <div class="master-stock-location">
+                  <span class="master-stock-icon"><i data-lucide="warehouse"></i></span>
+                  <span class="master-stock-copy">
+                    <span class="master-stock-label">MBS</span>
+                    <strong class="master-stock-value">${fmt(r[3])} <small>${unit}</small></strong>
+                  </span>
+                </div>
+              </div>
+              <div class="master-card-note">
+                <div class="master-card-note-divider"></div>
+                <div class="master-card-note-label">Keterangan</div>
+                <div class="master-card-note-text">${description ? escapeHTML(description) : ""}</div>
+              </div>
+              <div class="master-card-footer">
+                <button type="button" class="master-card-action" title="Edit barang" aria-label="Edit ${escapeHTML(r[1])}" onclick="event.stopPropagation();editMaster(${row})">
+                  <i data-lucide="pencil"></i>
+                </button>
+                <button type="button" class="master-card-action delete" title="Hapus barang" aria-label="Hapus ${escapeHTML(r[1])}" onclick="event.stopPropagation();removeMaster(${row})">
+                  <i data-lucide="trash-2"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </td>
+      </tr>
+    `;
+  }).join("") : `
+    <tr>
+      <td colspan="7" class="empty">Barang tidak ditemukan.</td>
     </tr>
-  `).join("") : `<tr><td colspan="7" class="empty">Barang tidak ditemukan.</td></tr>`;
+  `;
 
   $("masterCount").textContent = rows.length + " barang";
   refreshIcons();
@@ -1433,6 +2215,8 @@ function openMasterDetail(row) {
       <div class="detail-item"><div class="detail-label">Satuan</div><div class="detail-value">${escapeHTML(item[4] || "-")}</div></div>
       <div class="detail-item"><div class="detail-label">Stok KK</div><div class="detail-value">${fmt(item[2])}</div></div>
       <div class="detail-item"><div class="detail-label">Stok MBS</div><div class="detail-value">${fmt(item[3])}</div></div>
+      <div class="detail-item"><div class="detail-label">Minimum Stok</div><div class="detail-value">${minimumStockValue(item) === null ? "Tidak ditentukan" : `${fmt(minimumStockValue(item))} ${escapeHTML(item[4] || "unit")}`}</div></div>
+      <div class="detail-item"><div class="detail-label">Status Persediaan</div><div class="detail-value">${minimumStockValue(item) === null ? "Tidak dipantau" : (isLowStock(item) ? `<span class="badge" style="background:#f8e4d8;color:#a66a48">Stok Menipis</span>` : `<span class="badge" style="background:#e5f0e2;color:#668064">Aman</span>`)}</div></div>
       <div class="detail-item full"><div class="detail-label">Aktivitas Terbaru · ${escapeHTML(latestType)}</div><div class="detail-value">${latest ? `${latest.type === "masuk" ? "Jumlah masuk" : "Jumlah keluar"}: ${fmt(latest.r[3])} · Lokasi: ${escapeHTML(latest.r[5] || "-")}` : "Belum ada transaksi untuk barang ini."}</div><div class="panel-sub" style="margin-top:7px">Tanggal: ${latestDate}</div><div class="detail-value" style="font-weight:400;margin-top:9px">${escapeHTML(latestNote)}</div></div>
       <div class="detail-item full"><div class="detail-label">Keterangan Barang</div><div class="detail-value" style="font-weight:400">${escapeHTML(item[9] || "Belum ada keterangan master.")}</div></div>
     </div>`;
@@ -1488,6 +2272,7 @@ function openMasterModal(row=null) {
   $("masterSubmit").textContent = row ? "Simpan Perubahan" : "Simpan Barang";
   $("mSaldoKK").value = 0;
   $("mSaldoMBS").value = 0;
+  $("mMinimumStok").value = "";
 
   renderCategoryOptions();
   $("mKategori").value = "";
@@ -1510,6 +2295,7 @@ function openMasterModal(row=null) {
     $("mKeterangan").value = r[9] || "";
     $("mSaldoKK").value = number(r[10]);
     $("mSaldoMBS").value = number(r[11]);
+    $("mMinimumStok").value = minimumStockValue(r) ?? "";
   }
 
   $("masterModal").classList.add("show");
@@ -1543,7 +2329,8 @@ $("masterForm").addEventListener("submit", async e => {
     linkFoto:$("mFoto").value.trim(),
     keterangan:$("mKeterangan").value.trim(),
     saldoAwalKK:Number($("mSaldoKK").value)||0,
-    saldoAwalMBS:Number($("mSaldoMBS").value)||0
+    saldoAwalMBS:Number($("mSaldoMBS").value)||0,
+    minimumStok:$("mMinimumStok").value.trim()
   };
 
   // Simpan ke Apps Script seperti mekanisme sebelumnya.
@@ -1566,6 +2353,13 @@ $("masterForm").addEventListener("submit", async e => {
       renderHistory();
       notify(totalChanges + " perubahan Master dicatat di Riwayat.");
     }
+  }
+
+  // Barang yang baru dibuat juga menjadi aktivitas Overview,
+  // dengan jumlah awal gabungan stok KK dan MBS.
+  if (result && !row) {
+    recordNewMasterItem(payload);
+    renderOverview();
   }
 
   if (result) {
@@ -1619,52 +2413,78 @@ function renderTransactions(type) {
   refreshIcons();
 }
 
-function populateItemSelect(selected="") {
-  const items = masterRows();
+let transactionItemSequence = 0;
 
-  $("daftarBarang").innerHTML = items.map(({r}) => {
-    const namaBarang = String(r[1] || "").trim();
+function addTransactionItemRow(item={barang:"",jumlah:""}) {
+  const container = $("transactionItems");
+  const type = $("transactionType").value;
+  const label = type === "masuk" ? "Jumlah masuk" : "Jumlah keluar";
+  const row = document.createElement("div");
+  row.className = "transaction-item-row";
+  row.innerHTML = `
+    <div class="transaction-item-top">
+      <span class="transaction-item-number">Barang ${container.children.length + 1}</span>
+      <button type="button" class="transaction-remove-item" title="Hapus barang" aria-label="Hapus barang"><i data-lucide="x"></i></button>
+    </div>
+    <div class="transaction-item-fields">
+      <div class="field">
+        <label>Nama Barang *</label>
+        <input class="transaction-item-name" type="text" list="daftarBarang" autocomplete="off" placeholder="Cari nama barang..." value="${escapeHTML(item.barang || "")}" required>
+      </div>
+      <div class="field transaction-item-quantity">
+        <label>${label} *</label>
+        <input class="transaction-item-qty" type="number" min="1" step="1" placeholder="0" value="${escapeHTML(item.jumlah ?? "")}" required>
+      </div>
+    </div>`;
+  row.querySelector(".transaction-remove-item").addEventListener("click", () => {
+    if (container.children.length <= 1) return notify("Minimal harus ada satu barang.");
+    row.remove();
+    renumberTransactionItems();
+  });
+  container.appendChild(row);
+  transactionItemSequence++;
+  renumberTransactionItems();
+  refreshIcons();
+}
 
-    return `<option value="${escapeHTML(namaBarang)}"></option>`;
-  }).join("");
-
-  $("tBarang").value = selected;
+function renumberTransactionItems() {
+  const rows = [...$("transactionItems").children];
+  rows.forEach((row,index) => {
+    row.querySelector(".transaction-item-number").textContent = "Barang " + (index + 1);
+    row.querySelector(".transaction-remove-item").style.visibility = rows.length > 1 ? "visible" : "hidden";
+  });
 }
 
 function openTransactionModal(type,row=null) {
   $("transactionForm").reset();
   $("transactionType").value = type;
   $("transactionRow").value = "";
-
-  $("transactionModalTitle").textContent = row
-    ? "Edit Transaksi"
-    : (type === "masuk" ? "Tambah Stok Masuk" : "Tambah Stok Keluar");
-
-  $("quantityLabel").textContent = type === "masuk"
-    ? "Jumlah Masuk *"
-    : "Jumlah Keluar *";
-
-  $("transactionSubmit").textContent = row
-    ? "Simpan Perubahan"
-    : "Simpan Transaksi";
-
+  transactionItemSequence = 0;
+  const isEdit = Boolean(row);
+  $("transactionModalTitle").textContent = isEdit ? "Edit Transaksi" :
+    (type === "masuk" ? "Tambah Stok Masuk" : "Tambah Stok Keluar");
+  $("transactionSubmit").textContent = isEdit ? "Simpan Perubahan" : "Simpan Semua";
+  $("addTransactionItem").style.display = isEdit ? "none" : "inline-flex";
+  $("transactionItemHint").textContent = isEdit
+    ? "Ubah barang dan jumlah transaksi"
+    : "Tambahkan beberapa barang dengan jumlah masing-masing";
   $("tTanggal").value = new Date().toISOString().slice(0,10);
+  $("daftarBarang").innerHTML = masterRows().map(({r}) =>
+    `<option value="${escapeHTML(String(r[1] || "").trim())}"></option>`
+  ).join("");
+  $("transactionItems").innerHTML = "";
 
-  populateItemSelect();
-
-  if (row) {
+  if (isEdit) {
     const data = (type === "masuk" ? db.masuk : db.keluar)[row-1];
-
     if (!data) return;
-
     $("transactionRow").value = row;
     $("tTanggal").value = dateISO(data[0]);
-    $("tBarang").value = data[1] || "";
-    $("tJumlah").value = data[3] || "";
     $("tLokasi").value = data[5] || "KK";
     $("tKeterangan").value = data[6] || "";
+    addTransactionItemRow({barang:data[1] || "",jumlah:data[3] || ""});
+  } else {
+    addTransactionItemRow();
   }
-
   $("transactionModal").classList.add("show");
 }
 
@@ -1674,27 +2494,26 @@ function editTransaction(type,row) {
 
 $("transactionForm").addEventListener("submit", async e => {
   e.preventDefault();
-
   const type = $("transactionType").value;
   const row = $("transactionRow").value;
-
-  const payload = {
-    action:row ? "updateTransaction" : "addTransaction",
+  const items = [...$("transactionItems").querySelectorAll(".transaction-item-row")].map(element => ({
+    barang:element.querySelector(".transaction-item-name").value.trim(),
+    jumlah:Number(element.querySelector(".transaction-item-qty").value)
+  }));
+  if (!items.length || items.some(item => !item.barang || !Number.isFinite(item.jumlah) || item.jumlah <= 0)) {
+    notify("Pastikan nama barang dan jumlah setiap baris sudah diisi.");
+    return;
+  }
+  const common = {
     type,
-    ...(row ? {row:Number(row)} : {}),
     tanggal:$("tTanggal").value,
-    barang:$("tBarang").value,
-    jumlah:Number($("tJumlah").value),
     lokasi:$("tLokasi").value,
     keterangan:$("tKeterangan").value.trim()
   };
-
-  const result = await submitAction(
-    payload,
-    "transactionSubmit",
-    "Menyimpan..."
-  );
-
+  const payload = row
+    ? {action:"updateTransaction",...common,row:Number(row),barang:items[0].barang,jumlah:items[0].jumlah}
+    : {action:"addTransactions",...common,items};
+  const result = await submitAction(payload,"transactionSubmit","Menyimpan...");
   if (result) closeModal("transactionModal");
 });
 
